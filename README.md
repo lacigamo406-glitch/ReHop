@@ -1,8 +1,19 @@
-# ReHop
+<p align="center">
+  <img src="docs/assets/ReHop-bunny.png" width="128" height="128" alt="ReHop bunny hopping across a knowledge graph">
+</p>
 
-**ReHop: Scoped Evidence Binding and Dependency-Driven Reasoning Repair for Multi-Hop Knowledge Editing**
+<h1 align="center">ReHop</h1>
 
-[Download v1.0.0-rc2](https://github.com/lacigamo406-glitch/ReHop/releases/tag/v1.0.0-rc2) · [Verify the files](docs/release.md) · [Reproduction guide](docs/reproduction.md) · [Evaluation protocol](docs/protocol.md)
+<p align="center">
+  <strong>Scoped Evidence Binding and Dependency-Driven Reasoning Repair<br>for Multi-Hop Knowledge Editing</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/lacigamo406-glitch/ReHop/releases/tag/v1.0.0-rc2">Download v1.0.0-rc2</a> ·
+  <a href="docs/release.md">Verify the files</a> ·
+  <a href="docs/reproduction.md">Reproduction guide</a> ·
+  <a href="docs/protocol.md">Evaluation protocol</a>
+</p>
 
 ReHop answers multi-hop questions after edits to a fact store. Starting from an EAIR plan, a learned selector can bind an intermediate entity, answer the current final step, or defer to the reader. When an earlier decision changes, the repair stage checks which downstream answers still follow and can recompute the affected part of the chain.
 
