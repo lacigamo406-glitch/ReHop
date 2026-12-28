@@ -2,7 +2,7 @@
 
 **ReHop: Scoped Evidence Binding and Dependency-Driven Reasoning Repair for Multi-Hop Knowledge Editing**
 
-[Release files and checksums](docs/release.md) · [Reproduction guide](docs/reproduction.md) · [Evaluation protocol](docs/protocol.md)
+[Download v1.0.0-rc2](https://github.com/lacigamo406-glitch/ReHop/releases/tag/v1.0.0-rc2) · [Verify the files](docs/release.md) · [Reproduction guide](docs/reproduction.md) · [Evaluation protocol](docs/protocol.md)
 
 ReHop answers multi-hop questions after edits to a fact store. Starting from an EAIR plan, a learned selector can bind an intermediate entity, answer the current final step, or defer to the reader. When an earlier decision changes, the repair stage checks which downstream answers still follow and can recompute the affected part of the chain.
 
@@ -42,7 +42,7 @@ An existing byte-identical index can be passed via `--aliases /path/to/aliases.j
 
 ## Install the original selector adapters
 
-Use the separate `ReHop-selector-v1.0.0-rc2.zip` release asset. It contains all three original sets of LoRA tensors and portable configurations. Run this command from the source tree, replacing the path with the location of the archive.
+Download the [selector adapters](https://github.com/lacigamo406-glitch/ReHop/releases/download/v1.0.0-rc2/ReHop-selector-v1.0.0-rc2.zip) from the release page. The archive contains all three original sets of LoRA tensors and portable configurations. Run this command from the source tree, replacing the path with the location of the archive.
 
 ~~~bash
 python -m rehop install-adapters --archive /path/to/ReHop-selector-v1.0.0-rc2.zip
