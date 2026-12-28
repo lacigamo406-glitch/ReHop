@@ -1,0 +1,10 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seeds": [
+    17,
+    42,
+    123
+  ],
+  "zip_sha256": "6dfb1a0f93293223749dc4d6399f34200ffe585c7aa0f93c175d95d2b6d913a3"
+}

@@ -1,0 +1,2 @@
+"""ReHop manuscript implementation, release candidate."""
+__version__ = "1.0.0rc2"

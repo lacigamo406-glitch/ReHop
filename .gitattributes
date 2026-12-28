@@ -1,0 +1,7 @@
+# Preserve byte signatures across checkouts.
+rehop/engine/** -text
+rehop/manifests/** -text
+rehop/resources/** -text
+results/efficiency/** -text
+*.npz binary
+*.npy binary

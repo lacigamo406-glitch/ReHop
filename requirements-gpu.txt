@@ -1,0 +1,13 @@
+-r requirements.txt
+# Install the appropriate CUDA-enabled PyTorch first.
+transformers==5.5.4
+peft==0.19.1
+accelerate>=1.1,<2
+spacy>=3.8,<3.9
+onnxruntime==1.23.2
+nltk>=3.7,<4
+huggingface-hub>=1,<2
+safetensors
+tokenizers
+tqdm
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

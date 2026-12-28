@@ -1,0 +1,22 @@
+ReHop
+Copyright 2026 ReHop contributors
+
+The original ReHop software, documentation and selector LoRA deltas are
+licensed under the Apache License, Version 2.0. See LICENSE. Third-party
+works retain their respective terms. See THIRD_PARTY.md.
+
+The selector adapters are learned changes for Qwen/Qwen2.5-1.5B-Instruct
+by the Qwen Team, revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+(Apache-2.0). Only the LoRA tensors and adapter configurations are supplied.
+The public model identifier replaces a machine-local base model path.
+
+MQuAKE-Remastered by Shaochen Zhong et al. (2024), CC BY 4.0
+https://github.com/henryzhongsc/MQuAKE-Remastered
+https://creativecommons.org/licenses/by/4.0/
+The curated examples reformat questions and edits, introduce candidate
+indices, and add step states and selector targets. Derived dataset material
+and the training source index are distributed under CC BY 4.0.
+
+EAIR and the Wikidata5M alias table are obtained separately. Their presence
+in local runtime directories does not change their terms. This work does
+not imply endorsement by the upstream authors.

@@ -1,0 +1,184 @@
+{
+  "small": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "rev": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "files": {
+      "config.json": [
+        660,
+        "f81ead14ab072d65a07817f83a3ee0e5a1890d10"
+      ],
+      "generation_config.json": [
+        242,
+        "dfc11073787daf1b0f9c0f1499487ab5f4c93738"
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      ],
+      "model.safetensors": [
+        3087467144,
+        "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+      ],
+      "tokenizer.json": [
+        7031645,
+        "443909a61d429dff23010e5bddd28ff530edda00"
+      ],
+      "tokenizer_config.json": [
+        7305,
+        "07bfe0640cb5a0037f9322287fbfc682806cf672"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    }
+  },
+  "qwen": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "rev": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "files": {
+      "config.json": [
+        663,
+        "0178295f88afc3c7f279ed284f961f8c1be00654"
+      ],
+      "generation_config.json": [
+        243,
+        "0eb3c536657dcd12626e09eca4b6198c0cbcde1e"
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      ],
+      "model-00001-of-00004.safetensors": [
+        3945441440,
+        "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7"
+      ],
+      "model-00002-of-00004.safetensors": [
+        3864726352,
+        "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185"
+      ],
+      "model-00003-of-00004.safetensors": [
+        3864726424,
+        "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5"
+      ],
+      "model-00004-of-00004.safetensors": [
+        3556377672,
+        "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+      ],
+      "model.safetensors.index.json": [
+        27752,
+        "14d037fdda5a1311dcc0275003a7a370d84114e6"
+      ],
+      "tokenizer.json": [
+        7031645,
+        "443909a61d429dff23010e5bddd28ff530edda00"
+      ],
+      "tokenizer_config.json": [
+        7305,
+        "07bfe0640cb5a0037f9322287fbfc682806cf672"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    }
+  },
+  "contriever": {
+    "id": "facebook/contriever-msmarco",
+    "rev": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+    "files": {
+      "config.json": [
+        619,
+        "a22e9c97af60e2bd22206918afc71d2073f9818e"
+      ],
+      "pytorch_model.bin": [
+        438007537,
+        "08b88f3a3697877345669405c51a23f53ed90aa2bab441cd7b7b08659925eef8"
+      ],
+      "special_tokens_map.json": [
+        112,
+        "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+      ],
+      "tokenizer.json": [
+        466081,
+        "40c4a0f6c414c8218190234bbce9bf4cc04fa3ac"
+      ],
+      "tokenizer_config.json": [
+        321,
+        "f1f6a44d59f78c8979183439c53d33fddf0dbde5"
+      ],
+      "vocab.txt": [
+        231508,
+        "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+      ]
+    }
+  },
+  "bge": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "rev": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "files": {
+      "onnx/model.onnx": [
+        133093490,
+        "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+      ],
+      "tokenizer.json": [
+        711396,
+        "688882a79f44442ddc1f60d70334a7ff5df0fb47"
+      ]
+    }
+  },
+  "llama": {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "rev": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "files": {
+      "LICENSE": [
+        7627,
+        "a7c3ca16cee30425ed6ad841a809590f2bcbf290"
+      ],
+      "USE_POLICY.md": [
+        4691,
+        "81ebb55902285e8dd5804ccf423d17ffb2a622ee"
+      ],
+      "config.json": [
+        855,
+        "0bb6fd75b3ad2fe988565929f329945262c2814e"
+      ],
+      "generation_config.json": [
+        184,
+        "cc7276afd599de091142c6ed3005faf8a74aa257"
+      ],
+      "model-00001-of-00004.safetensors": [
+        4976698672,
+        "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668"
+      ],
+      "model-00002-of-00004.safetensors": [
+        4999802720,
+        "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15"
+      ],
+      "model-00003-of-00004.safetensors": [
+        4915916176,
+        "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa"
+      ],
+      "model-00004-of-00004.safetensors": [
+        1168138808,
+        "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b"
+      ],
+      "model.safetensors.index.json": [
+        23950,
+        "0fd8120f1c6acddc268ebc2583058efaf699a771"
+      ],
+      "special_tokens_map.json": [
+        296,
+        "02ee80b6196926a5ad790a004d9efd6ab1ba6542"
+      ],
+      "tokenizer.json": [
+        9085657,
+        "5cc5f00a5b203e90a27a3bd60d1ec393b07971e8"
+      ],
+      "tokenizer_config.json": [
+        55351,
+        "db88166e2bc4c799fd5d1ae643b75e84d03ee70e"
+      ]
+    }
+  }
+}
