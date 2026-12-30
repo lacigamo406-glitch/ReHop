@@ -33,6 +33,50 @@ For 7B and 8B the front and post allocator limits are 21,504 and 21,000 MiB resp
 
 The official [Wikidata5M download page](https://deepgraphlearning.github.io/project/wikidata5m) lists the entity and relation aliases separately from the graph. Supply its tar.gz via the preparation option `--alias-archive`. The pinned archive digest is `0330f580c9f7a57cbad949ac380835fdd2a2e14d96cc0f13fc435401d6b463a8`. The builder reads wikidata5m_entity.txt without extracting the archive. It selects the 5,066 source IDs from training and development, checks collisions against all subjects and expects 53,897 names after 745 collisions are removed. A different snapshot cannot silently substitute for the original. Users who have the original frozen index can supply `--aliases` instead. Its expected SHA-256 is recorded in the engine manifest.
 
+## Relation resources and recovery classifier
+
+The release includes the relation inventory, ordered pair counts and recovery classifier. Evaluation loads these files directly. The `train` command fits the selector adapters separately. The steps below describe how we built the three resources for Appendices A.2 and A.3.
+
+### Relation descriptions and query templates
+
+We used the 6,026 training cases from CF-9k after the exclusions and grouped split in Section 5.1 and Appendix A.1. The 300 development cases were separate. For each training case, align `orig.new_triples`, `orig.new_triples_labeled` and `new_single_hops` by hop index.
+
+1. Group the text by the relation ID in the updated triple. Add the lowercased relation name from the labeled triple.
+2. For each single-hop `question` and `cloze` containing the nonempty subject name, replace that name with the placeholder `Alex`.
+3. Deduplicate and sort the strings within each relation. The `bank` in [features.json](../rehop/engine/front/features.json) contains 111 strings for 37 relations. [Canonical queries](../rehop/engine/post/canonical.py) substitute the current subject for the placeholder in the question template.
+
+The hand-written lexical patterns cover 36 of the 37 relations (all except `P1308`). See [core.py](../rehop/engine/front/pkg/core.py) and [pair.py](../rehop/engine/front/pkg/pair.py) for the patterns and their context checks. BGE uses the relation descriptions for semantic matching.
+
+### Ordered relation pairs
+
+Read the relation IDs from each training case's `orig.new_triples` in path order. Count consecutive pairs within that chain, once per occurrence, before expanding the question into its three wordings. A chain with relations A, B and C contributes (A, B) and (B, C). Save the sorted triples `[first_id, second_id, count]` in [adjacency.json](../rehop/engine/front/pkg/adjacency.json). The table contains 9,121 occurrences of 241 distinct ordered pairs. When splitting a longer merged step, ReHop checks that each adjacent pair in the proposed prefix occurred in that order.
+
+### Recovery classifier
+
+We trained a multiclass relation predictor from masked EAIR traces. The release includes the fitted [classifier](../rehop/engine/front/pkg/local.npz). The original training traces, split manifest and reserved group IDs are outside this distribution. To reconstruct the training examples from those records, follow these steps.
+
+1. Start with the 1,000 CF-9k training cases with recorded traces. Exclude the groups reserved for a separate four-hop diagnostic (six cases in this trace sample). Keep only traces with the same number of steps as the updated reference chain.
+2. Walk each trace from the first hop. Stop before the first step whose subject tokens differ from the reference subject or whose normalized answer matches neither the reference answer nor an accepted alias. For answers, case-fold, collapse whitespace, strip trailing periods and ignore empty targets. Use the reference relation ID at each retained step as the label. This gives 1,521 subquestions from 766 cases across 37 relations.
+3. Apply [`phrase`](../rehop/engine/front/pkg/gate.py) to each retained step. Remove the appended context, normalize with NFKC and case folding, tokenize and replace the first matching subject span with `slot`. The same function processes subquestions at inference.
+
+With `texts` and `labels` in trace order, fit the following scikit-learn pipeline. The released inference code uses NumPy.
+
+~~~python
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+
+model = make_pipeline(
+    TfidfVectorizer(min_df=3, ngram_range=(1, 2), sublinear_tf=True),
+    LogisticRegression(C=10, max_iter=500, solver="lbfgs"),
+)
+model.fit(texts, labels)
+~~~
+
+For threshold selection, refit the entire pipeline in each of five `GroupKFold` folds using the original case group IDs. Pool the held-out predictions and test maximum class probabilities against cutoffs of 0.5, 0.6, 0.7, 0.8 and 0.9 in order. Choose the first cutoff that retains at least 100 predictions with at least 97% relation accuracy. At 0.5, 1,431 of 1,452 retained predictions were correct.
+
+Refit on all 1,521 examples. The archive stores the coefficients (`w`, 37 × 472), intercepts (`b`), inverse document frequencies (`ids`), vocabulary in feature order (`words`) and class IDs (`labels`). [Inference](../rehop/engine/front/pkg/policy_a.py) computes the class probabilities. [Intermediate recovery](../rehop/engine/front/state_recovery.py) requires the top prediction to match the unresolved relation with probability at least 0.5, alongside the other checks in Appendix A.2.
+
 ## Selector distribution
 
 The standalone ZIP contains the three seed folders, license, notices, model card and a SHA256SUMS listing. The [archive pin](../rehop/manifests/selector.json) and [per-file pins](../rehop/manifests/adapters.sha256) are distributed with the code. The default launcher accepts the exact original configurations or their pinned portable versions. It always checks the original seed-specific tensor hashes. ReHop explicitly loads the base checkpoint from the local small model directory. The portable ID does not trigger an automatic download.
